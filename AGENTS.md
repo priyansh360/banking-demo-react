@@ -46,8 +46,11 @@ Layering rules:
 - Account details use the protected `pages/AccountDetailsPage.tsx` route at `/dashboard/accounts/details`.
 - Recent account activity uses the protected `pages/RecentTransactionsPage.tsx` route at `/dashboard/accounts/transactions`.
 - The dashboard's Deposits tab displays `pages/DepositsPage.tsx`.
+- The dashboard's Demat tab displays `pages/DematPage.tsx`.
 - Deposit applications use the protected `pages/OpenDepositPage.tsx` route at `/dashboard/deposits/open`.
 - Payee management uses the protected Add Payee and View Payees routes under `/dashboard/send-money`.
+- Mutual fund search and NAV history use the protected `pages/MutualFundsExplorerPage.tsx` route at `/dashboard/mutual-funds/explore`.
+- The demo includes protected Account Details and Recent Transactions routes under `/dashboard/accounts`.
 - Service functions return `ApiResult<T>` instead of throwing for expected failures.
 - One component per file; file name matches the default export.
 - Put a one-line comment above every function, method, and component describing what it does.
