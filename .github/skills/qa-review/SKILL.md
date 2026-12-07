@@ -16,7 +16,8 @@ Use this skill when the user invokes `/qa-review`. Follow the QA Reviewer role i
 4. Review mobile layout, form labels, keyboard interaction, and semantic controls where relevant.
 5. Check that illustrative demo data and external API data are clearly distinguished and accurately described.
 6. For application changes, run `npm run typecheck` and `npm run build`; report their actual results. Do not claim visual or browser behavior was verified unless you inspected it.
-7. If the user explicitly asks to create an issue, file one issue for the confirmed findings using `qaIssueBridge/create_github_issue`. Use actionable evidence from the review, avoid duplicates when the available context makes that apparent, and return the issue link. A `/qa-review` request alone does not authorize issue creation.
+7. If the user explicitly asks to create an issue, file one issue for the confirmed findings using `githubBridge/create_github_issue`. Use actionable evidence from the review, avoid duplicates when the available context makes that apparent, and return the issue link. A `/qa-review` request alone does not authorize issue creation.
+8. If the user asks to verify the new test suite, run `npm test`. If test cases fail, the user has authorized one GitHub issue for that verification run; include the failed test names, source test files, expected behavior, and concise failure details. Do not file an issue if no test case ran or the command failed to start.
 
 ## Response format
 
