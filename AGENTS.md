@@ -4,7 +4,9 @@ Instructions for AI coding agents working in this repository.
 
 ## Project
 
-React 18 + TypeScript + Vite app: login and signup using mock data (no backend). Login accepts only the static demo credentials; signup retains form validation.
+React 18 + TypeScript + Vite frontend demo. It has static demo authentication, illustrative banking data, local demo payees, and an external MFAPI integration for mutual fund data. There is no first-party backend.
+
+Repository AI role agents and the suggested workflow are documented in [`docs/ai-sdlc/README.md`](docs/ai-sdlc/README.md) and `.github/agents/`.
 
 ## Structure
 
@@ -30,7 +32,7 @@ src/
 
 Layering rules:
 - `pages` compose `components`; `components` use `context`/`shared`; never import `pages` from elsewhere.
-- Only `services` touch storage or mock data. Components call services through `context`.
+- Keep external API and local-storage access in `services` where practical. Context owns shared session and dashboard state; page-only state can stay in the page.
 - `shared` must not import from `components`, `pages`, or `services`.
 
 ## Conventions
@@ -47,16 +49,18 @@ Layering rules:
 - Recent account activity uses the protected `pages/RecentTransactionsPage.tsx` route at `/dashboard/accounts/transactions`.
 - The dashboard's Deposits tab displays `pages/DepositsPage.tsx`.
 - The dashboard's Demat tab displays `pages/DematPage.tsx`.
+- The dashboard's IPO tab displays `pages/IpoPage.tsx` with illustrative issue data.
+- Open IPO applications use the protected `pages/IpoApplicationPage.tsx` route at `/dashboard/ipo/apply/:issueId`.
 - Deposit applications use the protected `pages/OpenDepositPage.tsx` route at `/dashboard/deposits/open`.
 - Payee management uses the protected Add Payee and View Payees routes under `/dashboard/send-money`.
 - Mutual fund search and NAV history use the protected `pages/MutualFundsExplorerPage.tsx` route at `/dashboard/mutual-funds/explore`.
 - The demo includes protected Account Details and Recent Transactions routes under `/dashboard/accounts`.
-- Service functions return `ApiResult<T>` instead of throwing for expected failures.
+- Service functions should expose clear typed results and errors; follow their existing pattern unless the task includes improving it.
 - One component per file; file name matches the default export.
 - Put a one-line comment above every function, method, and component describing what it does.
-- Shared state goes in a context (`useAuth`, `useDashboard`). Components read it through the hook instead of receiving props from parents (no prop drilling).
+- Cross-page state goes in context (`useAuth`, `useDashboard`). Reusable presentational components may receive focused props; avoid passing shared state through long component chains.
 - Each context keeps its state in a `useReducer`. The reducer is a pure function in `context/<name>Reducer.ts` and its action types are defined beside it.
-- Every state change goes through a dispatched action, and each action is dispatched from one place in the provider. Do not call `setState` directly.
+- Shared context state changes go through reducer actions. Page-only UI state may use local React state.
 - Reducers handle every action type. Keep the `never` exhaustiveness check in the `default` branch.
 
 ## Commands

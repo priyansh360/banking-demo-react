@@ -11,6 +11,7 @@ import ViewPayeesPage from '@/pages/ViewPayeesPage';
 import AccountDetailsPage from '@/pages/AccountDetailsPage';
 import RecentTransactionsPage from '@/pages/RecentTransactionsPage';
 import MutualFundsExplorerPage from '@/pages/MutualFundsExplorerPage';
+import IpoApplicationPage from '@/pages/IpoApplicationPage';
 import NotFoundPage from '@/pages/NotFoundPage';
 import { ROUTES } from '@/shared/constants/routes';
 
@@ -26,6 +27,7 @@ export default function App() {
     <Route path={ROUTES.ACCOUNT_DETAILS} element={<ProtectedRoute><AccountDetailsPage /></ProtectedRoute>} />
     <Route path={ROUTES.RECENT_TRANSACTIONS} element={<ProtectedRoute><RecentTransactionsPage /></ProtectedRoute>} />
     <Route path={ROUTES.MUTUAL_FUNDS_EXPLORE} element={<ProtectedRoute><MutualFundsExplorerPage /></ProtectedRoute>} />
+    <Route path="/dashboard/ipo/apply/:issueId" element={<ProtectedRoute><IpoApplicationPage /></ProtectedRoute>} />
     <Route path="*" element={<NotFoundPage />} />
   </Routes></DashboardProvider></AuthProvider>;
 }
