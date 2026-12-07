@@ -22,7 +22,7 @@ Repository custom agents are in `.github/agents/`:
 
 The agents can be selected as custom agents in supported GitHub Copilot tooling. If a tool does not support repository custom agents, use these files as role prompts in order.
 
-To run a review of the current changes in VS Code Copilot chat, select the **QA Reviewer** agent and use `/qa-review`. The workspace skill is `.github/skills/qa-review/SKILL.md`; it is manual-invocation only and follows the QA role profile in `.github/agents/05-qa.agent.md`. For issue filing, start the local Next.js MCP bridge in `qa-issue-bridge/` and configure its `.env.local` as described in that folder's README. The workspace `.mcp.json` exposes only `create_github_issue` from the bridge. The QA Reviewer reports findings by default; it creates a GitHub issue only when explicitly asked.
+To run a review of the current changes in VS Code Copilot chat, select the **QA Reviewer** agent and use `/qa-review`. The workspace skill is `.github/skills/qa-review/SKILL.md`; it is manual-invocation only and follows the QA role profile in `.github/agents/05-qa.agent.md`. For GitHub issue and PR operations, start the local Next.js MCP server in `github-mcp-bridge/` and configure its `.env.local` as described in that folder's README. The QA Reviewer can create issues when explicitly asked; when asked to verify the test suite, it is authorized to file one issue for confirmed failing test cases. The Frontend Developer can list and read issues, fix requested issues, and create a PR when explicitly asked.
 
 ## Practical use cases
 

@@ -1,9 +1,14 @@
 {
   "mcpServers": {
-    "qaIssueBridge": {
+    "githubBridge": {
       "type": "http",
       "url": "http://127.0.0.1:3210/api/mcp",
-      "tools": ["create_github_issue"]
+      "tools": [
+        "create_github_issue",
+        "list_github_issues",
+        "read_github_issue",
+        "create_github_pull_request"
+      ]
     }
   }
 }

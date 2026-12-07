@@ -18,7 +18,10 @@ Useful checks:
 ```bash
 npm run typecheck
 npm run build
+npm test
 ```
+
+Vitest cases cover the banking services, reducers and contexts, reusable components, every page, app routing, and the GitHub bridge tools and status UI. Static CSS and type-only definitions are validated through build/type checks rather than runtime unit tests.
 
 ## Features
 
@@ -29,11 +32,11 @@ npm run build
 
 ## QA GitHub issue bridge
 
-The optional `qa-issue-bridge/` folder contains a separate local Next.js MCP server. It gives the QA Reviewer one tool to file confirmed findings in the configured GitHub repository.
+The optional `github-mcp-bridge/` folder contains a separate local Next.js MCP server for GitHub issue and pull request workflows.
 
-1. Copy `qa-issue-bridge/.env.local.example` to `qa-issue-bridge/.env.local`.
-2. Set `GITHUB_PERSONAL_ACCESS_TOKEN`, `GITHUB_OWNER`, and `GITHUB_REPO` in `.env.local`. Use a fine-grained PAT with **Issues: Read and write** access to the target repository.
-3. In `qa-issue-bridge/`, install dependencies and start the bridge:
+1. Copy `github-mcp-bridge/.env.local.example` to `github-mcp-bridge/.env.local`.
+2. Set `GITHUB_PERSONAL_ACCESS_TOKEN`, `GITHUB_OWNER`, and `GITHUB_REPO` in `.env.local`. Use a fine-grained PAT with **Issues: Read and write** and **Pull requests: Read and write** access to the target repository.
+3. In `github-mcp-bridge/`, install dependencies and start the bridge:
 
    ```bash
    npm install
@@ -43,4 +46,6 @@ The optional `qa-issue-bridge/` folder contains a separate local Next.js MCP ser
 4. Keep the bridge running at `http://127.0.0.1:3210`, and reload the workspace MCP connection if needed.
 5. In VS Code Copilot Chat, select **QA Reviewer** and run `/qa-review`. Ask explicitly to create an issue for confirmed findings; a normal review does not create one.
 
-The MCP endpoint is `http://127.0.0.1:3210/api/mcp`. It exposes only `create_github_issue` and uses the owner/repository configured in the bridge environment. The PAT stays in the ignored `.env.local`; do not commit or expose it. More setup details are in [`qa-issue-bridge/README.md`](qa-issue-bridge/README.md).
+To have QA execute the suite, ask it to verify the tests. If one or more test cases fail, it is authorized to file one GitHub issue listing the confirmed failures through the MCP bridge.
+
+The MCP endpoint is `http://127.0.0.1:3210/api/mcp`. It exposes `create_github_issue`, `list_github_issues`, `read_github_issue`, and `create_github_pull_request`, using the owner/repository configured in the bridge environment. The PAT stays in the ignored `.env.local`; do not commit or expose it. More setup details are in [`github-mcp-bridge/README.md`](github-mcp-bridge/README.md).
